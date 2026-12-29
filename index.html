@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="description" content="Made Art — премиальная типография в Керчи. Печать, визитки, упаковка, аренда полок. Доставка по России.">
+  <meta name="theme-color" content="#f5f0e8">
+  <title>Made Art | Типография Керчь — эстетика и печать</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <style>
+    /* ===== ОСНОВНЫЕ ПЕРЕМЕННЫЕ ДЛЯ СВЕТЛОЙ ТЕМЫ ===== */
+    :root {
+      --bg: #faf9f6;
+      --bg-secondary: #f3efe7;
+      --text: #2b2a27;
+      --text-secondary: #4b453c;
+      --card-bg: #ffffff;
+      --card-border: #ede6d9;
+      --card-shadow: 0 20px 35px rgba(0,0,0,0.025);
+      --btn-primary-bg: #1f1d1a;
+      --btn-primary-text: #f5f0e8;
+      --btn-outline-bg: rgba(255,255,255,0.7);
+      --btn-outline-border: #d6ccbc;
+      --header-bg: rgba(250, 249, 246, 0.8);
+      --hero-bg: radial-gradient(ellipse at 70% 20%, #f3ede2 0%, #faf9f6 70%);
+      --footer-text: #6b6459;
+      --footer-border: #e2d9ca;
+      --price-tag-bg: #f7f3eb;
+      --gallery-bg: linear-gradient(135deg, #e7dfcf, #f3ede2);
+      --testimonial-bg: #faf8f3;
+      --modal-bg: #fffef9;
+      --modal-overlay: rgba(20,18,15,0.5);
+      --cookie-bg: #fffefb;
+      --cookie-border: #ddd4c4;
+      --petal-color: rgba(255, 182, 193, 0.7); /* лепестки сакуры: нежно-розовые */
+      --transition-speed: 0.4s;
+    }
+
+    /* ===== ТЁМНАЯ ТЕМА (добавляется классом .dark-theme к body) ===== */
+    body.dark-theme {
+      --bg: #1b1a17;
+      --bg-secondary: #22201c;
+      --text: #e2ddd3;
+      --text-secondary: #c4bcaf;
+      --card-bg: #262421;
+      --card-border: #3e3932;
+      --card-shadow: 0 20px 35px rgba(0,0,0,0.3);
+      --btn-primary-bg: #e0d6c5;
+      --btn-primary-text: #1f1d1a;
+      --btn-outline-bg: rgba(30,28,25,0.7);
+      --btn-outline-border: #5b554a;
+      --header-bg: rgba(27, 26, 23, 0.85);
+      --hero-bg: radial-gradient(ellipse at 70% 20%, #2d2922 0%, #1b1a17 70%);
+      --footer-text: #a39b8d;
+      --footer-border: #3d3830;
+      --price-tag-bg: #36322b;
+      --gallery-bg: linear-gradient(135deg, #2a2721, #332e27);
+      --testimonial-bg: #2c2924;
+      --modal-bg: #2b2822;
+      --modal-overlay: rgba(0,0,0,0.6);
+      --cookie-bg: #23211c;
+      --cookie-border: #3e3932;
+      --petal-color: rgba(255, 200, 210, 0.55); /* лепестки в тёмной теме чуть мягче */
+    }
+
+    /* ===== ГЛОБАЛЬНЫЕ СТИЛИ С ПЛАВНЫМИ ПЕРЕХОДАМИ ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+      position: relative; /* для позиционирования лепестков */
+    }
+
+    /* ===== КОНТЕЙНЕР ДЛЯ ЛЕПЕСТКОВ САКУРЫ ===== */
+    #sakura-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* чтобы лепестки не мешали кликам */
+      z-index: -1;          /* позади всего контента */
+      overflow: hidden;
+    }
+
+    /* Один лепесток */
+    .petal {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--petal-color);
+      border-radius: 50% 0 50% 0; /* форма лепестка */
+      transform: rotate(45deg);
+      animation: fall linear infinite;
+      opacity: 0.7;
+      will-change: transform;
+    }
+
+    /* Анимация падения с покачиванием и вращением */
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) translateX(0px);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(110vh) rotate(720deg) translateX(80px);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 450;
+      letter-spacing: -0.02em;
+      transition: color var(--transition-speed);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 8vw, 4.8rem);
+      line-height: 1.08;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    h2 {
+      font-size: clamp(2.2rem, 5.5vw, 3rem);
+      margin-bottom: 1.4rem;
+      color: var(--text);
+      font-weight: 430;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3.2rem;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: #c9b99a;
+      margin: 0.8rem auto 0;
+      transition: background var(--transition-speed);
+    }
+    body.dark-theme .section-title::after {
+      background: #7a6e5c;
+    }
+
+    /* Анимация появления блоков */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.15, 0.85, 0.3, 1.05), transform 0.7s cubic-bezier(0.15, 0.85, 0.3, 1.05);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 36px;
+      border-radius: 50px;
+      font-weight: 480;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease, background-color var(--transition-speed), border-color var(--transition-speed);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid var(--btn-primary-bg);
+      box-shadow: 0 16px 28px -10px rgba(0,0,0,0.18);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 36px -10px rgba(0,0,0,0.25);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: var(--btn-outline-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--btn-outline-border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: var(--bg-secondary);
+      border-color: #b8aa93;
+      transform: translateY(-2px);
+    }
+
+    /* Шапка */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background var(--transition-speed);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 440;
+      letter-spacing: -0.6px;
+      color: var(--text);
+      text-decoration: none;
+      transition: color var(--transition-speed);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .logo span {
+      font-weight: 300;
+      color: #7a7265;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 450;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Кнопка переключения темы */
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--card-border);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: background var(--transition-speed), border-color var(--transition-speed);
+      background: var(--card-bg);
+      color: var(--text);
+      margin-left: 0.5rem;
+    }
+    .theme-toggle:hover {
+      background: var(--bg-secondary);
+    }
+
+    /* Герой */
+    .hero {
+      padding: 3.5rem 0 5rem;
+      text-align: center;
+      background: var(--hero-bg);
+      transition: background var(--transition-speed);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 1.3rem auto 2.2rem;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+      margin-bottom: 2.8rem;
+    }
+    .advantages-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Сетки */
+    .grid-3, .grid-4 {
+      display: grid;
+      gap: 28px;
+    }
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .grid-4 {
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+
+    /* Карточки */
+    .card {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 32px 24px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--card-border);
+      transition: all 0.35s ease, background-color var(--transition-speed), border-color var(--transition-speed);
+      backdrop-filter: blur(2px);
+    }
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 28px 45px rgba(0,0,0,0.06);
+      border-color: #d6c7ae;
+    }
+
+    .service-icon {
+      font-size: 2.6rem;
+      margin-bottom: 20px;
+    }
+    .price-tag {
+      font-weight: 500;
+      margin-top: 14px;
+      background: var(--price-tag-bg);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: background var(--transition-speed), color var(--transition-speed);
+    }
+
+    /* Галерея */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 18px;
+    }
+    .gallery-placeholder {
+      aspect-ratio: 1/1;
+      background: var(--gallery-bg);
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-weight: 450;
+      text-align: center;
+      transition: background var(--transition-speed), transform 0.3s;
+    }
+    .gallery-placeholder:hover {
+      transform: scale(1.02);
+    }
+
+    /* Отзывы */
+    .testimonial-card {
+      background: var(--testimonial-bg);
+    }
+
+    /* Контакты */
+    .contact-block {
+      background: var(--card-bg);
+      border-radius: 38px;
+      padding: 3rem;
+      text-align: center;
+      border: 1px solid var(--card-border);
+      transition: background var(--transition-speed), border-color var(--transition-speed);
+    }
+    .phone-link {
+      font-size: 2rem;
+      font-weight: 440;
+      color: var(--text);
+      text-decoration: none;
+      transition: color var(--transition-speed);
+    }
+
+    /* Cookie-баннер */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--cookie-bg);
+      border-top: 1px solid var(--cookie-border);
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 999;
+      font-size: 0.9rem;
+      transition: background var(--transition-speed), border-color var(--transition-speed);
+    }
+    .cookie-banner button {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: none;
+      padding: 10px 28px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background var(--transition-speed);
+    }
+
+    /* Модальные окна */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--modal-overlay);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: background var(--transition-speed);
+    }
+    .modal-content {
+      background: var(--modal-bg);
+      max-width: 560px;
+      width: 90%;
+      padding: 2.8rem;
+      border-radius: 36px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 40px 60px rgba(0,0,0,0.18);
+      transition: background var(--transition-speed);
+    }
+    .close-modal {
+      float: right;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #9b8e7c;
+    }
+
+    /* Футер */
+    footer {
+      padding: 2.5rem 0;
+      text-align: center;
+      color: var(--footer-text);
+      border-top: 1px solid var(--footer-border);
+      margin-top: 3rem;
+      transition: color var(--transition-speed), border-color var(--transition-speed);
+    }
+    footer a {
+      color: var(--footer-text);
+      text-decoration: underline;
+      margin: 0 10px;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 640px) {
+      .header {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Контейнер для анимированных лепестков сакуры (заполняется JS) -->
+  <div id="sakura-container"></div>
+
+  <!-- Шапка -->
+  <div class="container">
+    <header class="header">
+      <!-- Логотип с веточкой 🌿 вместо принтера -->
+      <a href="#" class="logo">🌿 Made <span>Art</span></a>
+      <div class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#gallery">Работы</a>
+        <a href="#contacts">Контакты</a>
+        <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему">🌙</button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Герой -->
+    <section class="hero container fade-up">
+      <h1>Твори искусство<br>в каждой детали</h1>
+      <p>Премиальная типография в Керчи. Эстетичная печать, визитки, упаковка и аренда полок для мастеров.</p>
+      <div class="hero-buttons">
+        <a href="https://vk.com/" target="_blank" rel="noopener" class="btn btn-primary">📱 Написать во ВКонтакте</a>
+        <a href="https://t.me/" target="_blank" rel="noopener" class="btn btn-outline">✈️ Перейти в Telegram</a>
+      </div>
+      <div class="advantages-row">
+        <span>✨ Дизайнерская бумага</span>
+        <span>⚡ Срочная печать</span>
+        <span>📍 ул. Ульяновых 1-Б</span>
+      </div>
+    </section>
+
+    <!-- О пространстве -->
+    <section class="container fade-up" style="padding: 4rem 0;">
+      <h2 class="section-title">О пространстве</h2>
+      <div style="max-width: 720px; margin: 0 auto; text-align: center; font-size: 1.15rem; color: var(--text-secondary);">
+        Made Art — это светлая мастерская печати в центре Керчи. Мы соединяем тактильную эстетику, современные материалы и заботу о каждом отпечатке.
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="container fade-up" style="padding: 2rem 0 4rem;">
+      <h2 class="section-title">Услуги</h2>
+      <div class="grid-3">
+        <div class="card"><div class="service-icon">🖼️</div><h3>Цветная печать</h3><p>Фотографии, открытки.</p><div class="price-tag">от 50 ₽</div></div>
+        <div class="card"><div class="service-icon">⚫</div><h3>Чёрно-белая</h3><p>Документы, чертежи.</p><div class="price-tag">от 15 ₽</div></div>
+        <div class="card"><div class="service-icon">💼</div><h3>Визитки</h3><p>Дизайн и печать.</p><div class="price-tag">от 800 ₽</div></div>
+        <div class="card"><div class="service-icon">🎁</div><h3>Упаковка</h3><p>Крафт, ленты.</p><div class="price-tag">от 200 ₽</div></div>
+        <div class="card"><div class="service-icon">🛡️</div><h3>Ламинирование</h3><p>Защита А4-А3.</p><div class="price-tag">от 70 ₽</div></div>
+        <div class="card"><div class="service-icon">📇</div><h3>Бейджи</h3><p>Печать + лента.</p><div class="price-tag">от 120 ₽</div></div>
+      </div>
+    </section>
+
+    <!-- Доставка -->
+    <section id="delivery" class="container fade-up" style="padding: 2rem 0 4rem;">
+      <h2 class="section-title">Доставка</h2>
+      <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+        <p style="font-size: 1.2rem; margin-bottom: 1.8rem; color: var(--text-secondary);">Организуем отправку через проверенные службы.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+          <div class="card" style="flex:1; min-width:140px;">📦 СДЭК</div>
+          <div class="card" style="flex:1; min-width:140px;">✈️ Почта России</div>
+          <div class="card" style="flex:1; min-width:140px;">🚚 Boxberry</div>
+          <div class="card" style="flex:1; min-width:140px;">🏪 Яндекс Доставка</div>
+        </div>
+        <p style="margin-top: 1.8rem; color: var(--text-secondary);">Доставляем по Керчи, Крыму и всей России.</p>
+      </div>
+    </section>
+
+    <!-- Аренда полок -->
+    <section class="container fade-up" style="padding: 2rem 0 4rem;">
+      <h2 class="section-title">Аренда полок</h2>
+      <div class="grid-3">
+        <div class="card"><h3>📦 Нижний ярус</h3><p>Хороший обзор.</p><div class="price-tag">≈ 800 ₽/мес</div></div>
+        <div class="card"><h3>⭐ Центр</h3><p>Уровень глаз.</p><div class="price-tag">≈ 1500 ₽/мес</div></div>
+        <div class="card"><h3>👑 Премиум</h3><p>Верх + подсветка.</p><div class="price-tag">≈ 2200 ₽/мес</div></div>
+      </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery" class="container fade-up" style="padding: 2rem 0 4rem;">
+      <h2 class="section-title">Галерея работ</h2>
+      <div class="gallery-grid">
+        <div class="gallery-placeholder">🌸 Приглашения</div>
+        <div class="gallery-placeholder">📸 Фото 10x15</div>
+        <div class="gallery-placeholder">🎨 Открытки</div>
+        <div class="gallery-placeholder">📚 Брошюры</div>
+        <div class="gallery-placeholder">🏷️ Визитки</div>
+        <div class="gallery-placeholder">🎁 Упаковка</div>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="container fade-up" style="padding: 2rem 0 4rem;">
+      <h2 class="section-title">Отзывы</h2>
+      <div class="grid-3">
+        <div class="card testimonial-card"><p>“Печатала диплом — цвета точные.”</p><div><strong>Анна</strong></div></div>
+        <div class="card testimonial-card"><p>“Арендую полку для керамики.”</p><div><strong>Дмитрий</strong></div></div>
+        <div class="card testimonial-card"><p>“Доставка за день, спасибо!”</p><div><strong>Ольга</strong></div></div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="container fade-up" style="padding: 2rem 0 4rem;">
+      <h2 class="section-title">Контакты</h2>
+      <div class="contact-block">
+        <p>📍 г. Керчь, ул. Ульяновых 1-Б</p>
+        <p>🕒 Ежедневно 10:00–19:00</p>
+        <a href="tel:+79991234567" class="phone-link">+7 (999) 123-45-67</a>
+        <div style="margin-top: 2rem; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="https://vk.com/" class="btn btn-primary">📱 ВКонтакте</a>
+          <a href="https://t.me/" class="btn btn-outline">✈️ Telegram</a>
+        </div>
+        <p style="margin-top:1.5rem; color: var(--text-secondary);">made-art.ru / madeandart.ru</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="container">
+    <div>© 2026 Made Art</div>
+    <div>
+      <a href="#" id="open-policy">Политика конфиденциальности</a>
+      <a href="#" id="open-agreement">Согласие на обработку данных</a>
+      <a href="#" id="open-cookies-info">Cookie</a>
+    </div>
+  </footer>
+
+  <!-- Cookie-баннер -->
+  <div id="cookieConsent" class="cookie-banner">
+    <span>🍪 Мы используем cookie для комфорта. Продолжая, вы соглашаетесь.</span>
+    <button id="acceptCookies">Принять</button>
+  </div>
+
+  <!-- Модальные окна -->
+  <div id="policyModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closePolicy">&times;</span>
+      <h2>Политика конфиденциальности</h2>
+      <p>Мы не передаём данные третьим лицам.</p>
+    </div>
+  </div>
+  <div id="agreementModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeAgreement">&times;</span>
+      <h2>Согласие на обработку</h2>
+      <p>Нажимая кнопки связи, вы даёте согласие на обработку данных согласно ФЗ-152.</p>
+    </div>
+  </div>
+  <div id="cookiesInfoModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeCookiesInfo">&times;</span>
+      <h2>Cookie</h2>
+      <p>Только необходимые файлы.</p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      /* ===== ГЕНЕРАЦИЯ ЛЕПЕСТКОВ САКУРЫ ===== */
+      const sakuraContainer = document.getElementById('sakura-container');
+      const petalsCount = 30; // Количество лепестков
+
+      // Создаём лепестки с разными параметрами
+      for (let i = 0; i < petalsCount; i++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        
+        // Случайные характеристики
+        const size = Math.random() * 10 + 8; // размер от 8 до 18px
+        const left = Math.random() * 100;    // позиция слева в процентах
+        const delay = Math.random() * 15;    // задержка анимации до 15 секунд
+        const duration = Math.random() * 10 + 12; // длительность падения 12-22 сек
+        const opacity = Math.random() * 0.4 + 0.4; // прозрачность 0.4–0.8
+
+        petal.style.width = size + 'px';
+        petal.style.height = size + 'px';
+        petal.style.left = left + '%';
+        petal.style.animationDelay = delay + 's';
+        petal.style.animationDuration = duration + 's';
+        petal.style.opacity = opacity;
+
+        sakuraContainer.appendChild(petal);
+      }
+
+      /* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ БЛОКОВ ===== */
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
+      document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+      /* ===== COOKIE-БАННЕР ===== */
+      const banner = document.getElementById('cookieConsent');
+      const acceptBtn = document.getElementById('acceptCookies');
+      if (localStorage.getItem('cookiesAccepted') === 'true') {
+        banner.style.display = 'none';
+      }
+      acceptBtn.addEventListener('click', () => {
+        localStorage.setItem('cookiesAccepted', 'true');
+        banner.style.display = 'none';
+      });
+
+      /* ===== МОДАЛЬНЫЕ ОКНА ===== */
+      const modals = {
+        policy: { open: 'open-policy', modal: 'policyModal', close: 'closePolicy' },
+        agreement: { open: 'open-agreement', modal: 'agreementModal', close: 'closeAgreement' },
+        cookies: { open: 'open-cookies-info', modal: 'cookiesInfoModal', close: 'closeCookiesInfo' }
+      };
+
+      Object.values(modals).forEach(m => {
+        const openBtn = document.getElementById(m.open);
+        const modal = document.getElementById(m.modal);
+        const closeBtn = document.getElementById(m.close);
+        if (openBtn && modal) {
+          openBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.style.display = 'flex';
+          });
+        }
+        if (closeBtn && modal) {
+          closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+          });
+        }
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.style.display = 'none';
+          });
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+        }
+      });
+
+      /* ===== ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ===== */
+      const themeToggle = document.getElementById('themeToggle');
+      const body = document.body;
+
+      function updateThemeIcon() {
+        if (body.classList.contains('dark-theme')) {
+          themeToggle.textContent = '☀️';
+        } else {
+          themeToggle.textContent = '🌙';
+        }
+      }
+
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        body.classList.add('dark-theme');
+      }
+      updateThemeIcon();
+
+      themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark-theme');
+        if (body.classList.contains('dark-theme')) {
+          localStorage.setItem('theme', 'dark');
+        } else {
+          localStorage.setItem('theme', 'light');
+        }
+        updateThemeIcon();
+      });
+    })();
+  </script>
+</body>
+</html>
